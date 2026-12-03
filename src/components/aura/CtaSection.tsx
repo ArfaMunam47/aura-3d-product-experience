@@ -109,7 +109,7 @@ function makeRealisticLeafTexture() {
  */
 function createCurvedLeafGeometry(width = 0.85, height = 1.9, segX = 14, segY = 24) {
   const geo = new THREE.PlaneGeometry(width, height, segX, segY);
-  const pos = geo.attributes.position;
+  const pos = geo.attributes["position"];
   if (!pos) return geo;
 
   for (let i = 0; i < pos.count; i++) {
@@ -148,7 +148,7 @@ function RealisticBotanicalBranch({ leafTexture }: { leafTexture: THREE.CanvasTe
 
   const leafMat = useMemo(() => {
     return new THREE.MeshPhysicalMaterial({
-      map: leafTexture ?? undefined,
+      map: leafTexture ?? null,
       color: "#527E5D",
       roughness: 0.38,
       metalness: 0.0,
@@ -226,23 +226,22 @@ function HeroProductComposition({
   const reduced = useReducedMotion();
   const { size } = useThree();
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     if (!groupRef.current) return;
     const t = state.clock.elapsedTime;
     const idle = reduced ? 0 : 1;
 
-    // Subtle, physically believable floating motion
-    const floatY = Math.sin(t * 0.9) * 0.06 * idle;
-    const floatRz = Math.sin(t * 0.65) * 0.018 * idle - 0.06;
-    const floatRy = Math.cos(t * 0.5) * 0.08 * idle + 0.12;
-
-    groupRef.current.position.y = -1.65 + floatY;
-    groupRef.current.rotation.z = floatRz;
-    groupRef.current.rotation.y = floatRy;
-
-    // Substantial hero scale: commanding presence on desktop, balanced on mobile
-    const scale = size.width < 640 ? 0.92 : size.width < 1024 ? 1.05 : 1.18;
-    groupRef.current.scale.setScalar(scale);
+    // Keep the entire bottle in frame, with its center aligned to the canvas.
+    const scale = size.width < 430 ? 0.7 : size.width < 640 ? 0.74 : size.width < 1024 ? 0.78 : 0.8;
+    const damping = reduced ? 1 : 1 - Math.exp(-5 * Math.min(delta, 0.05));
+    const targetY = 0.11 + state.pointer.x * 0.07 * idle;
+    const targetX = state.pointer.y * 0.035 * idle;
+    const group = groupRef.current;
+    group.position.y = -(1.88 * scale) + Math.sin(t * 0.8) * 0.035 * idle;
+    group.scale.setScalar(scale);
+    group.rotation.y += (targetY - group.rotation.y) * damping;
+    group.rotation.x += (targetX - group.rotation.x) * damping;
+    group.rotation.z = -0.018 + Math.sin(t * 0.55) * 0.012 * idle;
   });
 
   return (
@@ -259,24 +258,23 @@ function HeroProductComposition({
       <directionalLight position={[-4, 3, -3.5]} intensity={0.75} color="#FFE6D6" />
       <directionalLight position={[1, -2.5, 3]} intensity={0.35} color="#DCEBFA" />
 
-      {/* Main product group */}
-      <group ref={groupRef} position={[0, -1.65, 0]}>
-        {/* Realistic botanical branch behind the bottle */}
+      {/* A restrained botanical accent stays behind the product. */}
+      <group position={[0.85, -0.05, -0.8]} scale={0.3}>
         <RealisticBotanicalBranch leafTexture={leafTexture} />
-
-        {/* Authentic AURA Bottle Mesh */}
-        <BottleMesh body={variant.body} cap={variant.cap} />
-
-        {/* Grounding physical studio contact shadow */}
-        <ContactShadows
-          position={[0, -0.04, 0]}
-          scale={3.6}
-          blur={2.4}
-          opacity={0.34}
-          far={1.8}
-          color="#1A2938"
-        />
       </group>
+
+      {/* Authentic AURA bottle, centered independently of the accent. */}
+      <group ref={groupRef}>
+        <BottleMesh body={variant.body} cap={variant.cap} />
+      </group>
+      <ContactShadows
+        position={[0, -1.43, 0]}
+        scale={2.8}
+        blur={2.2}
+        opacity={0.28}
+        far={1.5}
+        color="#1A2938"
+      />
     </>
   );
 }
@@ -330,18 +328,11 @@ export function CtaSection({ webgl }: { webgl: boolean }) {
       ref={sectionRef}
       data-scene="cta"
       id="cta"
-      className="relative flex min-h-[90svh] flex-col justify-between overflow-hidden"
-      style={{
-        background: "radial-gradient(110% 85% at 72% 45%, #D6E8F7 0%, #C3DCF2 48%, #AFCDE8 100%)",
-      }}
+      className="aura-product-cta relative flex min-h-[90svh] flex-col justify-between overflow-hidden"
     >
       {/* Studio cyclorama lighting depth — clean and without floating geometric shapes */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          background:
-            "radial-gradient(circle at 70% 48%, rgba(255, 255, 255, 0.42) 0%, rgba(212, 231, 247, 0.1) 50%, transparent 75%)",
-        }}
+        className="cta-cyclorama pointer-events-none absolute inset-0"
         aria-hidden="true"
       />
 
@@ -380,12 +371,12 @@ export function CtaSection({ webgl }: { webgl: boolean }) {
 
         {/* Right Column: Hero AURA Bottle & Realistic Botanical Branch */}
         <div
-          className={`relative flex items-center justify-center transition-all duration-1000 delay-150 ease-out ${
+          className={`cta-product-column relative flex items-center justify-center transition-all duration-1000 delay-150 ease-out ${
             isInView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
           }`}
         >
           {/* Substantial, hero-scaled product stage */}
-          <div className="relative z-10 h-[480px] w-full max-w-[560px] sm:h-[540px] md:h-[620px] lg:h-[680px]">
+          <div className="cta-bottle-stage relative z-10 h-[400px] w-full max-w-[560px] sm:h-[460px] md:h-[500px] lg:h-[540px]">
             {webgl ? (
               <Canvas
                 dpr={[1, 2]}

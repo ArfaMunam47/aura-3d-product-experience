@@ -700,136 +700,119 @@ function Footer() {
 
   return (
     <footer
-      className="closing-footer relative z-40 overflow-hidden border-t-0"
+      className="closing-footer editorial-footer relative z-40 border-t-0"
       style={{ background: "var(--ivory)" }}
     >
-      <div className="container-aura pt-16 sm:pt-20 md:pt-24 pb-12 sm:pb-16">
-        <div className="grid grid-cols-1 md:grid-cols-[1.35fr_2fr] lg:grid-cols-[1.5fr_2fr] gap-12 lg:gap-20 items-start">
+      <div className="container-aura editorial-footer-inner">
+        <div className="footer-main">
           {/* Left Side — Brand Identity */}
-          <div className="flex flex-col items-start max-w-sm">
-            <div className="flex items-center gap-3">
-              <span className="wordmark text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+          <div className="footer-brand">
+            <div className="footer-brand-mark">
+              <span className="wordmark footer-logo font-semibold text-foreground">
                 AURA
               </span>
-              <FooterLeaf className="h-6 w-6 text-forest/45" />
+              <FooterLeaf className="footer-leaf text-forest/45" />
             </div>
-            <p className="mt-4 text-sm sm:text-base font-light text-muted-foreground leading-relaxed">
+            <p className="footer-tagline">
               Carry a little calm, wherever the day takes you.
             </p>
           </div>
 
           {/* Right Side — Navigation Columns */}
           <nav
-            className="grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-10 w-full"
+            className="footer-nav footer-navigation"
             aria-label="Footer navigation"
           >
             {/* Column 1: DISCOVER */}
-            <div className="flex flex-col gap-3">
-              <p className="eyebrow text-xs font-semibold tracking-[0.2em] uppercase text-foreground/60 mb-2">
+            <div className="footer-group footer-group-discover">
+              <p className="footer-group-title">
                 Discover
               </p>
-              <ul className="flex flex-col gap-2.5">
+              <ul className="footer-group-links">
                 <li>
                   <Button
                     variant="aura"
                     size="aura"
-                    className="group flex items-center gap-1.5 text-sm font-normal text-foreground/75 hover:text-foreground transition-colors duration-200 py-1 text-left cursor-pointer"
+                    className="footer-link group"
                     onClick={() => scrollToId("discover")}
                   >
-                    <span className="relative">
-                      Our Story
-                      <span className="absolute left-0 -bottom-0.5 h-[1px] w-full bg-foreground scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-coral opacity-0 -translate-x-1 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0" />
+                    <span className="footer-link-text">Our Story</span>
+                    <ArrowUpRight className="footer-link-arrow" />
                   </Button>
                 </li>
                 <li>
                   <Button
                     variant="aura"
                     size="aura"
-                    className="group flex items-center gap-1.5 text-sm font-normal text-foreground/75 hover:text-foreground transition-colors duration-200 py-1 text-left cursor-pointer"
+                    className="footer-link group"
                     onClick={() => scrollToId("bottle")}
                   >
-                    <span className="relative">
-                      Explore
-                      <span className="absolute left-0 -bottom-0.5 h-[1px] w-full bg-foreground scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-coral opacity-0 -translate-x-1 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0" />
+                    <span className="footer-link-text">Explore</span>
+                    <ArrowUpRight className="footer-link-arrow" />
                   </Button>
                 </li>
               </ul>
             </div>
 
             {/* Column 2: THE BOTTLE */}
-            <div className="flex flex-col gap-3">
-              <p className="eyebrow text-xs font-semibold tracking-[0.2em] uppercase text-foreground/60 mb-2">
+            <div className="footer-group footer-group-bottle">
+              <p className="footer-group-title">
                 The Bottle
               </p>
-              <ul className="flex flex-col gap-2.5">
+              <ul className="footer-group-links">
                 <li>
                   <Button
                     variant="aura"
                     size="aura"
-                    className="group flex items-center gap-1.5 text-sm font-normal text-foreground/75 hover:text-foreground transition-colors duration-200 py-1 text-left cursor-pointer"
+                    className="footer-link group"
                     onClick={() => scrollToId("bottle")}
                   >
-                    <span className="relative">
-                      The Bottle
-                      <span className="absolute left-0 -bottom-0.5 h-[1px] w-full bg-foreground scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-coral opacity-0 -translate-x-1 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0" />
+                    <span className="footer-link-text">The Bottle</span>
+                    <ArrowUpRight className="footer-link-arrow" />
                   </Button>
                 </li>
                 <li>
                   <Button
                     variant="aura"
                     size="aura"
-                    className="group flex items-center gap-1.5 text-sm font-normal text-foreground/75 hover:text-foreground transition-colors duration-200 py-1 text-left cursor-pointer"
+                    className="footer-link group"
                     onClick={() => scrollToId("colors")}
                   >
-                    <span className="relative">
-                      Colors
-                      <span className="absolute left-0 -bottom-0.5 h-[1px] w-full bg-foreground scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-coral opacity-0 -translate-x-1 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0" />
+                    <span className="footer-link-text">Colors</span>
+                    <ArrowUpRight className="footer-link-arrow" />
                   </Button>
                 </li>
               </ul>
             </div>
 
             {/* Column 3: CONNECT */}
-            <div className="flex flex-col gap-3 col-span-2 sm:col-span-1">
-              <p className="eyebrow text-xs font-semibold tracking-[0.2em] uppercase text-foreground/60 mb-2">
+            <div className="footer-group footer-group-connect">
+              <p className="footer-group-title">
                 Connect
               </p>
-              <ul className="flex flex-col gap-2.5">
+              <ul className="footer-group-links">
                 <li>
                   <Button
                     variant="aura"
                     size="aura"
-                    className="group flex items-center gap-1.5 text-sm font-normal text-foreground/75 hover:text-foreground transition-colors duration-200 py-1 text-left cursor-pointer"
+                    className="footer-link group"
                     onClick={() => setContactOpen(true)}
                   >
-                    <span className="relative">
-                      Contact
-                      <span className="absolute left-0 -bottom-0.5 h-[1px] w-full bg-foreground scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-coral opacity-0 -translate-x-1 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0" />
+                    <span className="footer-link-text">Contact</span>
+                    <ArrowUpRight className="footer-link-arrow" />
                   </Button>
                 </li>
                 <li>
-                  <a
-                    href="https://www.instagram.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 text-sm font-normal text-foreground/75 hover:text-foreground transition-colors duration-200 py-1 text-left"
+                  <Button
+                    variant="aura"
+                    size="aura"
+                    disabled
+                    title="Add AURA’s verified Instagram profile to activate this link"
+                    aria-label="Instagram link is not configured"
+                    className="footer-link footer-link-disabled"
                   >
-                    <span className="relative">
-                      Instagram
-                      <span className="absolute left-0 -bottom-0.5 h-[1px] w-full bg-foreground scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-coral opacity-0 -translate-x-1 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0" />
-                  </a>
+                    <span className="footer-link-text">Instagram</span>
+                  </Button>
                 </li>
               </ul>
             </div>
@@ -837,13 +820,13 @@ function Footer() {
         </div>
 
         {/* Bottom Footer Bar */}
-        <div className="mt-14 sm:mt-16 pt-7 border-t border-forest/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-light text-muted-foreground">
+        <div className="footer-bottom">
           <p>© 2026 AURA. All rights reserved.</p>
           <Button
             variant="aura"
             size="aura"
             onClick={backToTop}
-            className="group inline-flex items-center gap-1.5 text-xs font-medium text-foreground/70 hover:text-foreground transition-colors cursor-pointer py-1"
+            className="footer-back-to-top group"
             aria-label="Back to top"
           >
             <span>Back to top</span>
