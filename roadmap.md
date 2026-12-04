@@ -16,3 +16,4 @@
 - [ ] Restyle the footer into the requested editorial brand, navigation groups, copyright, and back-to-top layout without inventing social destinations.
 - [ ] Verify all three sections and their interactions on desktop, tablet, and phone, including reduced motion and overflow.
 - [ ] Add AURA’s verified Instagram profile link when the user supplies its URL.
+- [ ] Use the supplied Instagram handle as the footer destination labeled “The AURA Instagram”.

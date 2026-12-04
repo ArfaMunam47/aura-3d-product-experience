@@ -803,16 +803,16 @@ function Footer() {
                   </Button>
                 </li>
                 <li>
-                  <Button
-                    variant="aura"
-                    size="aura"
-                    disabled
-                    title="Add AURA’s verified Instagram profile to activate this link"
-                    aria-label="Instagram link is not configured"
-                    className="footer-link footer-link-disabled"
+                  <a
+                    href="https://www.instagram.com/arfamunam47/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="The AURA Instagram"
+                    className="footer-link group"
                   >
-                    <span className="footer-link-text">Instagram</span>
-                  </Button>
+                    <span className="footer-link-text">The AURA Instagram</span>
+                    <ArrowUpRight className="footer-link-arrow" />
+                  </a>
                 </li>
               </ul>
             </div>
