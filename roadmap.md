@@ -11,9 +11,7 @@
 - [x] Refine the existing pre-footer AURA closing with the specified introduction, headline, support line and prominent product-discovery CTA.
 - [x] Simplify the footer to the AURA wordmark, short brand statement, existing navigation and subtle copyright; keep the transition cohesive.
 - [x] Verify the closing and footer on desktop and mobile, including CTA navigation, wordmark interaction, reduced motion, no overflow, and no page errors; existing full-experience checks remain intact.
-- [ ] Refine the “Make room for your everyday AURA” section with the existing bottle, clear brand hierarchy, gentle motion, and no unsupported product specifications.
-- [ ] Reframe the “Ready to bottle up?” product CTA so the complete bottle remains visible on desktop and mobile.
-- [ ] Restyle the footer into the requested editorial brand, navigation groups, copyright, and back-to-top layout without inventing social destinations.
-- [ ] Verify all three sections and their interactions on desktop, tablet, and phone, including reduced motion and overflow.
-- [ ] Add AURA’s verified Instagram profile link when the user supplies its URL.
-- [ ] Use the supplied Instagram handle as the footer destination labeled “The AURA Instagram”.
+- [ ] Replace the About section with one continuous, scroll-linked morning, midday, and evening bottle story using the supplied copy.
+- [ ] Replace the existing product CTA with the pastel-blue product finale and the supplied headline, supporting line, and bottle-discovery CTA.
+- [ ] Redesign the footer as the AURA signature ending with the oversized wordmark, requested navigation, supplied Instagram handle, copyright, and Back to top.
+- [ ] Verify transitions, complete bottle framing, interactions, reduced motion, and no overflow on desktop, tablet, and phone.

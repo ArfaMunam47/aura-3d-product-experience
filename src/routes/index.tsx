@@ -707,6 +707,7 @@ function Footer() {
         <div className="footer-main">
           {/* Left Side — Brand Identity */}
           <div className="footer-brand">
+            <p className="footer-brand-kicker">LESS NOISE. MORE REFRESH. EVERY DAY.</p>
             <div className="footer-brand-mark">
               <span className="wordmark footer-logo font-semibold text-foreground">
                 AURA

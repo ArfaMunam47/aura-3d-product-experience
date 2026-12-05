@@ -237,6 +237,8 @@ function HeroProductComposition({
     const targetY = 0.11 + state.pointer.x * 0.07 * idle;
     const targetX = state.pointer.y * 0.035 * idle;
     const group = groupRef.current;
+    const targetPositionX = size.width < 768 ? 0 : 1.35;
+    group.position.x += (targetPositionX - group.position.x) * damping;
     group.position.y = -(1.88 * scale) + Math.sin(t * 0.8) * 0.035 * idle;
     group.scale.setScalar(scale);
     group.rotation.y += (targetY - group.rotation.y) * damping;
@@ -328,76 +330,37 @@ export function CtaSection({ webgl }: { webgl: boolean }) {
       ref={sectionRef}
       data-scene="cta"
       id="cta"
-      className="aura-product-cta relative flex min-h-[90svh] flex-col justify-between overflow-hidden"
+      className={`aura-product-cta relative min-h-[100svh] overflow-hidden ${isInView ? "is-in" : ""}`}
     >
-      {/* Studio cyclorama lighting depth — clean and without floating geometric shapes */}
-      <div
-        className="cta-cyclorama pointer-events-none absolute inset-0"
-        aria-hidden="true"
-      />
-
-      <div className="container-aura relative z-10 grid flex-1 grid-cols-1 items-center gap-10 pt-20 pb-10 md:grid-cols-[1fr_1.15fr] lg:grid-cols-[0.95fr_1.25fr] md:gap-12 md:pt-28 md:pb-14 lg:gap-16">
-        {/* Left Column: Headlines & Action */}
-        <div
-          className={`flex flex-col items-start transition-all duration-1000 ease-out ${
-            isInView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-          }`}
-        >
-          <span className="eyebrow text-xs font-semibold tracking-[0.22em] uppercase text-plum/60">
-            A CONSIDERED CHOICE
-          </span>
-
-          <h2 className="display-lg mt-5 font-normal text-plum leading-[1.03] tracking-tight">
-            Ready to <strong>bottle up?</strong>
-          </h2>
-
-          <p className="mt-5 max-w-md font-sans text-xl font-light text-plum/80 sm:text-2xl leading-relaxed">
-            Mother Nature will thank you.
-          </p>
-
-          <div className="mt-9 sm:mt-11">
-            <Button
-              variant="aura"
-              size="aura"
-              onClick={() => scrollToId("bottle")}
-              className="btn-pill btn-pill-lg group inline-flex cursor-pointer items-center gap-3 bg-plum text-ivory hover:bg-plum/90 hover:-translate-y-0.5 transition-all shadow-soft"
-              aria-label="Explore AURA bottle"
-            >
-              <span>Explore AURA</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 text-coral" />
-            </Button>
+      <div className={`cta-final-stage ${isInView ? "is-in" : ""}`} role="img" aria-label={`${variant.name} AURA bottle in a softly lit studio`}>
+        {webgl ? (
+          <Canvas dpr={[1, 2]} camera={{ position: [0.1, 0.15, 7.2], fov: 27 }} gl={{ alpha: true, antialias: true }}>
+            <HeroProductComposition variant={variant} leafTexture={leafTexture} />
+          </Canvas>
+        ) : (
+          <div className="cta-final-fallback">
+            <div className={`fallback-bottle variant-${variant.id}`}><span>AURA</span></div>
           </div>
-        </div>
-
-        {/* Right Column: Hero AURA Bottle & Realistic Botanical Branch */}
-        <div
-          className={`cta-product-column relative flex items-center justify-center transition-all duration-1000 delay-150 ease-out ${
-            isInView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-          }`}
-        >
-          {/* Substantial, hero-scaled product stage */}
-          <div className="cta-bottle-stage relative z-10 h-[400px] w-full max-w-[560px] sm:h-[460px] md:h-[500px] lg:h-[540px]">
-            {webgl ? (
-              <Canvas
-                dpr={[1, 2]}
-                camera={{ position: [0.1, 0.15, 7.2], fov: 27 }}
-                gl={{ alpha: true, antialias: true }}
-              >
-                <HeroProductComposition variant={variant} leafTexture={leafTexture} />
-              </Canvas>
-            ) : (
-              <div className="flex h-full items-center justify-center">
-                <div className="fallback-bottle scale-125">
-                  <span>AURA</span>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
+        )}
       </div>
 
-      {/* Seamless Wave Transition into Footer */}
-      <WaveTransition />
+      <div className="cta-cyclorama" aria-hidden="true" />
+      <div className="cta-final-copy">
+        <p className="cta-final-kicker">AURA / THE PRODUCT FINALE</p>
+        <h2 className="cta-final-title"><span>carry a little</span><strong>calm.</strong></h2>
+        <p className="cta-final-support">Make every day a little more AURA.</p>
+        <Button
+          variant="aura"
+          size="aura"
+          onClick={() => scrollToId("bottle")}
+          className="cta-final-button group"
+          aria-label="Explore AURA bottle"
+        >
+          EXPLORE AURA
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </Button>
+      </div>
+      <div className="cta-finale-wave" aria-hidden="true"><WaveTransition /></div>
     </section>
   );
 }
