@@ -232,7 +232,7 @@ function HeroProductComposition({
     const idle = reduced ? 0 : 1;
 
     // Keep the entire bottle in frame, with its center aligned to the canvas.
-    const scale = size.width < 430 ? 0.7 : size.width < 640 ? 0.74 : size.width < 1024 ? 0.78 : 0.8;
+    const scale = size.width < 430 ? 0.63 : size.width < 640 ? 0.66 : size.width < 1024 ? 0.68 : 0.7;
     const damping = reduced ? 1 : 1 - Math.exp(-5 * Math.min(delta, 0.05));
     const targetY = 0.11 + state.pointer.x * 0.07 * idle;
     const targetX = state.pointer.y * 0.035 * idle;
