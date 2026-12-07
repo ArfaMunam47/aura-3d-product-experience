@@ -2512,7 +2512,7 @@ body {
   }
   .cta-final-stage {
     inset: 4.75rem 0 auto;
-    height: 50svh;
+    height: 45svh;
   }
   .cta-final-fallback {
     justify-content: center;
@@ -2524,7 +2524,7 @@ body {
   }
   .cta-final-copy {
     right: 6%;
-    bottom: 4.3rem;
+    bottom: 3.8rem;
     left: 6%;
     width: auto;
   }
@@ -2547,6 +2547,10 @@ body {
   }
   .editorial-footer-inner {
     padding-top: 3.25rem;
+    padding-bottom: 1rem;
+  }
+  .footer-main {
+    gap: 2.3rem;
   }
   .editorial-footer .footer-logo {
     font-size: 5.8rem;
